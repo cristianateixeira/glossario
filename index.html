@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glossário — Ação Social Escolar</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&family=Abril+Fatface&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after {
+  margin: 0; padding: 0; box-sizing: border-box;
+}
+
+:root {
+  --bg: #ADD8E6;
+  --surface: #ffffff;
+  --card: #ffffff;
+  --border: rgba(0, 0, 0, 0.1);
+  --border-hover: rgba(230, 90, 50, 0.45);
+  --gold: #e8521e;
+  --gold-dim: rgba(232, 82, 30, 0.75);
+  --gold-pale: rgba(232, 82, 30, 0.07);
+  --gold-glow: rgba(232, 82, 30, 0.15);
+  --text: #1a1a2a;
+  --muted: rgba(26, 26, 42, 0.65);
+  --dim: rgba(26, 26, 42, 0.38);
+  --cat-estruturas: #1b6fcf;
+  --cat-legislacao: #003D7A;
+  --cat-apoios: #0f9e7e;
+  --text-black: #000000;
+  --text-blue-dark: #003D7A;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── Background texture ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(ellipse 60% 50% at 95% 5%, rgba(0, 61, 122, 0.1) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 45% at 5% 95%, rgba(27, 111, 207, 0.1) 0%, transparent 55%),
+    radial-gradient(ellipse 40% 40% at 50% 50%, rgba(15, 158, 126, 0.05) 0%, transparent 60%);
+
+  pointer-events: none;
+  z-index: 0;
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 60px 24px 80px;
+}
+
+/* ── Header ── */
+.header {
+  text-align: center;
+  margin-bottom: 48px;
+  padding-top: 56px;
+  animation: fadeSlide 0.8s ease both;
+}
+
+.header-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #003D7A;
+  margin-bottom: 20px;
+}
+
+.header-eyebrow::before,
+.header-eyebrow::after {
+  content: '';
+  width: 32px;
+  height: 1px;
+  background: #003D7A;
+}
+
+.title {
+  font-family: 'Abril Fatface', serif;
+  font-size: clamp(6rem, 14vw, 10rem);
+  font-weight: 900;
+  line-height: 1.05;
+  color: var(--text);
+  margin-bottom: 6px;
+  letter-spacing: -0.02em;
+}
+
+.title em {
+  font-style: italic;
+  color: #003D7A;
+}
+
+.subtitle {
+  font-size: 0.95rem;
+  color: var(--muted);
+  font-weight: 300;
+  margin-top: 14px;
+  letter-spacing: 0.02em;
+}
+
+/* ── Corner meta ── */
+.corner-meta {
+  position: relative;
+  background: #ffffff;
+  padding: 14px 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+}
+.corner-meta-inner {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.corner-left {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.corner-label {
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #003D7A;
+}
+.corner-names {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: #1a1a2a;
+  line-height: 1.4;
+}
+.corner-sep {
+  width: 1px;
+  height: 32px;
+  background: rgba(0,0,0,0.12);
+  flex-shrink: 0;
+}
+.corner-right {
+  font-size: 0.7rem;
+  font-weight: 300;
+  color: rgba(26,26,42,0.6);
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+}
+@media (max-width: 600px) {
+  .corner-sep { display: none; }
+  .corner-right { width: 100%; padding-top: 6px; border-top: 1px solid rgba(0,0,0,0.08); }
+}
+
+/* ── Header meta ── */
+.header-meta {
+  margin-top: 20px;
+  font-size: 0.8rem;
+  color: var(--dim);
+  font-weight: 300;
+  line-height: 1.9;
+  letter-spacing: 0.01em;
+}
+
+/* ── Controls ── */
+.controls {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.search-box {
+  flex: 1;
+  min-width: 210px;
+  max-width: 360px;
+  padding: 12px 18px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  font-size: 16px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.search-box::placeholder { color: var(--dim); }
+.search-box:focus {
+  outline: none;
+  border-color: #003D7A;
+  box-shadow: 0 0 0 3px rgba(0, 61, 122, 0.15);
+}
+
+.filter-btn {
+  padding: 10px 18px;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--dim);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.25s;
+  font-size: 0.82rem;
+  font-weight: 500;
+  font-family: 'DM Sans', sans-serif;
+  letter-spacing: 0.04em;
+}
+.filter-btn:hover:not(.active) {
+  border-color: #003D7A;
+  color: #003D7A;
+  background: rgba(0, 61, 122, 0.07);
+}
+.filter-btn.active {
+  background: #003D7A;
+  border-color: #003D7A;
+  color: #ffffff;
+  font-weight: 500;
+}
+/* ── Stats ── */
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: 48px;
+  margin-bottom: 40px;
+  text-align: center;
+}
+.stat { font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); }
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: #003D7A;
+  display: block;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+/* ── Divider ── */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+  color: var(--dim);
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.divider::before, .divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ── Glossary grid ── */
+.glossary {
+  display: grid;
+  gap: 10px;
+}
+
+/* ── Entry cards ── */
+.entry {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px 22px;
+  cursor: pointer;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+  animation: fadeSlide 0.5s ease both;
+  position: relative;
+  overflow: hidden;
+}
+
+.entry::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: transparent;
+  transition: background 0.3s;
+}
+
+.entry:hover {
+  border-color: rgba(0, 61, 122, 0.45);
+  box-shadow: 0 6px 24px rgba(0, 61, 122, 0.12), 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.entry:hover::before {
+  background: #003D7A;
+}
+
+.entry.expanded {
+  border-color: rgba(0, 61, 122, 0.35);
+  background: linear-gradient(135deg, #f0f8ff 0%, #e6f2ff 100%);
+  box-shadow: 0 8px 32px rgba(0, 61, 122, 0.14);
+}
+
+.entry.expanded::before {
+  background: #003D7A;
+}
+
+.entry-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.entry-left { flex: 1; }
+
+.entry-sigla {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #000000;
+  margin-bottom: 3px;
+  letter-spacing: 0.01em;
+}
+
+.entry-title {
+  font-size: 0.88rem;
+  font-weight: 400;
+  color: #000000;
+  margin-bottom: 10px;
+  line-height: 1.4;
+}
+
+.entry-category {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.68rem;
+  padding: 3px 9px;
+  border-radius: 3px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+.cat-estruturas { background: rgba(27, 111, 207, 0.1); color: var(--cat-estruturas); border: 1px solid rgba(27,111,207,0.25); }
+.cat-legislacao { background: rgba(0, 61, 122, 0.1); color: var(--cat-legislacao); border: 1px solid rgba(0,61,122,0.25); }
+.cat-apoios     { background: rgba(15, 158, 126, 0.1); color: var(--cat-apoios);     border: 1px solid rgba(15,158,126,0.25); }
+
+.entry.expanded .entry-category {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.entry-toggle {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--dim);
+  font-size: 0.75rem;
+  transition: transform 0.35s, border-color 0.3s, color 0.3s;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.entry.expanded .entry-toggle {
+  transform: rotate(180deg);
+  border-color: #003D7A;
+  color: #003D7A;
+}
+
+.entry-description {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  font-size: 0.875rem;
+  line-height: 1.75;
+  color: var(--muted);
+  font-weight: 300;
+}
+
+.entry.expanded .entry-description {
+  max-height: 600px;
+}
+
+.entry-desc-inner {
+  border-top: 1px solid var(--border);
+  margin-top: 16px;
+  padding-top: 16px;
+}
+
+/* ── Empty state ── */
+.empty {
+  text-align: center;
+  padding: 80px 20px;
+  color: var(--dim);
+}
+.empty-icon {
+  font-size: 2.5rem;
+  margin-bottom: 16px;
+  opacity: 0.4;
+}
+.empty p { font-size: 0.9rem; margin-top: 6px; }
+
+/* ── Footer ── */
+.footer {
+  text-align: center;
+  margin-top: 72px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+  color: var(--dim);
+  font-size: 0.8rem;
+  font-weight: 300;
+  line-height: 1.8;
+}
+.footer strong { color: var(--muted); font-weight: 400; }
+
+/* ── Animations ── */
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .container { padding: 36px 16px 60px; }
+  .title { font-size: 2.4rem; }
+  .stats { gap: 28px; }
+  .controls { justify-content: flex-start; overflow-x: auto; padding-bottom: 6px; }
+  .search-box { max-width: 100%; }
+  .entry { padding: 16px 18px; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="corner-meta">
+    <div class="corner-meta-inner">
+      <div class="corner-left">
+        <span class="corner-label">Desenvolvido por:</span>
+        <span class="corner-names">Cristiana Teixeira, Inês Pinto e Margarida Fernandes</span>
+      </div>
+      <div class="corner-sep"></div>
+      <div class="corner-right">Licenciatura em Educação Social<br>Escola, Família e Sociedade · 2025/2026<br>Docente: Rita Valente</div>
+    </div>
+  </div>
+
+  <div class="header">
+    <h1 class="title">Glos<em>sário</em></h1>
+    <p class="subtitle">Ação Social Escolar, Família e Comunidade</p>
+  </div>
+
+  <div class="controls">
+    <input type="text" class="search-box" id="search" placeholder="Procurar sigla, título ou conceito…">
+    <button class="filter-btn active" data-filter="all">Todos</button>
+    <button class="filter-btn" data-filter="estruturas">Estruturas</button>
+    <button class="filter-btn" data-filter="legislacao">Legislação</button>
+    <button class="filter-btn" data-filter="apoios">Apoios</button>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <span class="stat-num" id="total">29</span>
+      Siglas
+    </div>
+    <div class="stat">
+      <span class="stat-num" id="showing">29</span>
+      Visíveis
+    </div>
+  </div>
+
+  <div class="divider">Entradas</div>
+
+  <div class="glossary" id="glossary"></div>
+
+  <div class="empty" id="empty" style="display:none;">
+    <div class="empty-icon">◌</div>
+    <p>Nenhum resultado para a sua pesquisa.</p>
+    <p style="font-size:0.82rem; margin-top:8px; opacity:0.7;">Tente outra combinação de palavras.</p>
+  </div>
+
+  <div class="corner-meta" style="margin-top: 48px; margin-bottom: 0;">
+    <div class="corner-meta-inner">
+      <div class="corner-left">
+        <span class="corner-label">Desenvolvido por:</span>
+        <span class="corner-names">Cristiana Teixeira, Inês Pinto e Margarida Fernandes</span>
+      </div>
+      <div class="corner-sep"></div>
+      <div class="corner-right">Licenciatura em Educação Social<br>Escola, Família e Sociedade · 2025/2026<br>Docente: Rita Valente</div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const glossaryData = [
+  { sigla: 'AE / ENA', titulo: 'Agrupamentos de Escolas / Escolas Não Agrupadas', desc: 'Um Agrupamento de Escolas (AE) é um conjunto de várias escolas de diferentes níveis (desde o jardim-de-infância até ao ensino básico ou secundário) que se uniram para partilhar uma única direção e administração. Já a Escola Não Agrupada (ENA) é uma unidade que permanece independente e gere a sua própria administração (normalmente escolas secundárias ou profissionais).', cat: 'estruturas' },
+  { sigla: 'ANMP', titulo: 'Associação Nacional de Municípios Portugueses', desc: 'É a organização que representa todas as câmaras municipais de Portugal. Funciona como a "voz" dos municípios perante o Governo, garantindo que as decisões tomadas em Lisboa levam em conta a realidade de cada concelho.', cat: 'estruturas' },
+  { sigla: 'AP', titulo: 'Associação de Pais', desc: 'Uma Associação de Pais é uma organização constituída por pais e encarregados de educação que tem como objetivo representar os seus interesses e participar ativamente na vida escolar.', cat: 'estruturas' },
+  { sigla: 'AP/EE ou APEE', titulo: 'Associação de Pais e Encarregados de Educação', desc: 'A Associação de Pais e Encarregados de Educação (AP/EE ou APEE) é uma organização que representa formalmente os pais e encarregados de educação de uma escola ou agrupamento.', cat: 'estruturas' },
+  { sigla: 'ASE', titulo: 'Ação Social Escolar', desc: 'A Ação Social Escolar é o sistema de apoios e ajudas (ex. comida, dinheiro para livros e transporte) que o estado oferece aos alunos para garantir que a falta de dinheiro não os impeça de estudar e ter sucesso na escola.', cat: 'apoios' },
+  { sigla: 'CG', titulo: 'Conselho Geral', desc: 'O CG é o órgão colegial de gestão das escolas, responsável por definir estratégias, aprovar regulamentos e deliberar sobre assuntos educativos e administrativos.', cat: 'estruturas' },
+  { sigla: 'CNAP', titulo: 'Confederação Nacional das Associações de Pais', desc: 'É a organização que representa, a nível nacional, todas as associações de pais e encarregados de educação de Portugal. Funciona como o principal mensageiro das famílias junto do Governo para garantir que as preocupações dos pais são ouvidas na hora de criar leis para as escolas.', cat: 'estruturas' },
+  { sigla: 'CNIPE', titulo: 'Confederação Nacional Independente de Pais e Encarregados de Educação', desc: 'A Confederação Nacional Independente de Pais e Encarregados de Educação (CNIPE) é uma entidade representativa independente, com foco na defesa dos direitos das famílias e dos alunos.', cat: 'estruturas' },
+  { sigla: 'CONFAP', titulo: 'Confederação Nacional das Associações de Pais', desc: 'A Confederação Nacional das Associações de Pais (CONFAP) é uma estrutura representativa, a nível nacional, das associações de pais e encarregados de educação do ensino básico e secundário em Portugal. Tem como principal função defender os interesses das famílias no sistema educativo e promover a sua participação ativa nas políticas educativas.', cat: 'estruturas' },
+  { sigla: 'CONFEPAES', titulo: 'Confederação Nacional das Federações das Associações de Pais do Ensino Superior', desc: 'A Confederação Nacional das Federações das Associações de Pais do Ensino Superior (CONFEPAES) é uma entidade que representa as federações de associações de pais no ensino superior, promovendo a participação das famílias também nesta etapa do percurso educativo.', cat: 'estruturas' },
+  { sigla: 'CT', titulo: 'Conselho de Turma', desc: 'O Conselho de Turma (CT) é o órgão colegial que reúne professores de uma turma para analisar o desempenho dos alunos, planear atividades e propor medidas pedagógicas.', cat: 'estruturas' },
+  { sigla: 'DGE', titulo: 'Direção-Geral da Educação', desc: 'A Direção-Geral da Educação (DGE) é o organismo do Ministério da Educação responsável pelo desenvolvimento curricular, orientações pedagógicas, supervisão técnica e apoio às escolas e professores.', cat: 'legislacao' },
+  { sigla: 'DGES', titulo: 'Direção-Geral do Ensino Superior', desc: 'A Direção-Geral do Ensino Superior (DGES) é responsável pela supervisão, coordenação e regulação do ensino superior em Portugal, garantindo o cumprimento das normas legais e promovendo a qualidade educativa.', cat: 'legislacao' },
+  { sigla: 'DGIDC', titulo: 'Direção-Geral de Inovação e Desenvolvimento Curricular', desc: 'É o departamento do Ministério da Educação responsável por definir as diretrizes sobre o que se ensina e como a escola deve funcionar para garantir o bem-estar dos alunos. No que diz respeito à Ação Social Escolar, é quem decide que tipo de alimentos podem ou não ser servidos para que as crianças cresçam de forma saudável.', cat: 'legislacao' },
+  { sigla: 'DL', titulo: 'Decreto-Lei', desc: 'O Decreto-Lei (DL) é um instrumento legislativo que regulamenta matérias específicas no âmbito da educação, estabelecendo normas de aplicação obrigatória para escolas e serviços educativos.', cat: 'legislacao' },
+  { sigla: 'DN', titulo: 'Despacho Normativo', desc: 'O Despacho Normativo (DN) é um ato administrativo que define normas específicas e procedimentos de execução no âmbito educativo, geralmente complementando legislação pré-existente.', cat: 'legislacao' },
+  { sigla: 'DRE', titulo: 'Direções Regionais de Educação', desc: 'Eram os serviços do Ministério da Educação espalhados pelo país (regiões) que faziam a ponte entre o Governo e as escolas. Funcionavam como "centros de comando" regional que geriam o dinheiro e davam apoio técnico às escolas de uma determinada zona.', cat: 'legislacao' },
+  { sigla: 'DT', titulo: 'Diretor de Turma', desc: 'O Diretor de Turma (DT) é o professor responsável pela coordenação pedagógica e acompanhamento dos alunos de uma turma, articulando com professores, pais e serviços educativos.', cat: 'estruturas' },
+  { sigla: 'EB', titulo: 'Ensino Básico', desc: 'Refere-se ao nível de ensino obrigatório e universal que visa proporcionar uma formação geral comum a todos os alunos, garantindo a aquisição de conhecimentos fundamentais e competências essenciais para o prosseguimento de estudos ou inserção na vida ativa.', cat: 'legislacao' },
+  { sigla: 'EE', titulo: 'Encarregado de Educação', desc: 'O Encarregado de Educação é a pessoa responsável por acompanhar o percurso escolar do aluno, sendo geralmente um dos pais ou um tutor legal.', cat: 'estruturas' },
+  { sigla: 'ES', titulo: 'Ensino Secundário', desc: 'Corresponde ao ciclo de ensino que sucede ao Ensino Básico, integrando o sistema educativo português definido pela LBSE. Tem como objetivo aprofundar conhecimentos e preparar os alunos para o prosseguimento de estudos no ensino superior ou para a entrada no mundo do trabalho.', cat: 'legislacao' },
+  { sigla: 'FSE', titulo: 'Fundo Social Europeu', desc: 'É um grande fundo financeiro da União Europeia destinado a investir nas pessoas. No caso das escolas, este dinheiro é utilizado para pagar cursos, formações e apoios sociais aos alunos, ajudando a que tenham melhores qualificações para o futuro.', cat: 'apoios' },
+  { sigla: 'IAS', titulo: 'Indexante de Apoios Sociais', desc: 'É o valor de referência base em Portugal, em dinheiro, estabelecido pelo Governo, que serve como uma "unidade de medida" para calcular o montante de apoios, bolsas ou pagamentos. Em vez de a lei dizer um valor fixo (ex.: 100€), diz que o apoio é uma percentagem ou múltiplo do IAS, o que permite que os valores se atualizem automaticamente sempre que o IAS muda.', cat: 'apoios' },
+  { sigla: 'LBSE', titulo: 'Lei de Bases do Sistema Educativo', desc: 'É a lei principal que define as regras e a organização de todo o ensino em Portugal. Funciona como a "lei-mãe" da educação, garantindo que a escola chegue a todos e que existam apoios para quem tem menos condições.', cat: 'legislacao' },
+  { sigla: 'L', titulo: 'Lei', desc: 'A Lei (L) é o instrumento legislativo aprovado pela Assembleia da República que define princípios, direitos e deveres aplicáveis ao sistema educativo e à sociedade em geral.', cat: 'legislacao' },
+  { sigla: 'ME', titulo: 'Ministério da Educação', desc: 'O Ministério da Educação (ME) é o órgão governamental responsável pela definição, coordenação e supervisão da política educativa nacional.', cat: 'legislacao' },
+  { sigla: 'NEE', titulo: 'Necessidades Educativas Especiais', desc: 'Refere-se a alunos que apresentam limitações permanentes a nível da aprendizagem, comunicação, mobilidade, autonomia ou relacionamento interpessoal. Por estas razões, precisam de condições e apoios adaptados para conseguirem estudar e participar na escola como todos os outros colegas.', cat: 'apoios' },
+  { sigla: 'RI', titulo: 'Regulamento Interno', desc: 'O Regulamento Interno (RI) define normas internas da escola, incluindo direitos e deveres de alunos, professores, técnicos e encarregados de educação.', cat: 'legislacao' },
+  { sigla: 'SNAP', titulo: 'Secretariado Nacional das Associações de Pais', desc: 'O Secretariado Nacional das Associações de Pais (SNAP) é uma entidade de coordenação que presta apoio técnico e administrativo às associações de pais, promovendo a sua articulação a nível nacional.', cat: 'estruturas' },
+  { sigla: 'SNS', titulo: 'Sistema Nacional de Saúde', desc: 'É a rede pública de hospitais e centros de saúde que o Estado mantém para tratar de todos os cidadãos em Portugal.', cat: 'estruturas' },
+];
+
+const catLabels = { estruturas: 'Estruturas', legislacao: 'Legislação', apoios: 'Apoios' };
+const catClass  = { estruturas: 'cat-estruturas', legislacao: 'cat-legislacao', apoios: 'cat-apoios' };
+
+let currentFilter = 'all';
+
+function renderGlossary(data) {
+  const glossary = document.getElementById('glossary');
+  glossary.innerHTML = '';
+
+  if (data.length === 0) {
+    document.getElementById('empty').style.display = 'block';
+    document.getElementById('showing').textContent = '0';
+    return;
+  }
+
+  document.getElementById('empty').style.display = 'none';
+  document.getElementById('showing').textContent = data.length;
+
+  data.forEach((item, idx) => {
+    const entry = document.createElement('div');
+    entry.className = 'entry';
+    entry.style.animationDelay = `${idx * 0.04}s`;
+    entry.innerHTML = `
+      <div class="entry-header">
+        <div class="entry-left">
+          <div class="entry-sigla">${item.sigla}</div>
+          <div class="entry-title">${item.titulo}</div>
+          <span class="entry-category ${catClass[item.cat]}">${catLabels[item.cat]}</span>
+        </div>
+        <div class="entry-toggle">▾</div>
+      </div>
+      <div class="entry-description">
+        <div class="entry-desc-inner">${item.desc}</div>
+      </div>
+    `;
+    entry.addEventListener('click', () => entry.classList.toggle('expanded'));
+    glossary.appendChild(entry);
+  });
+}
+
+function filterAndSearch() {
+  const search = document.getElementById('search').value.toLowerCase().trim();
+  const filtered = glossaryData.filter(item => {
+    const matchesSearch = !search ||
+      item.sigla.toLowerCase().includes(search) ||
+      item.titulo.toLowerCase().includes(search) ||
+      item.desc.toLowerCase().includes(search);
+    const matchesFilter = currentFilter === 'all' || item.cat === currentFilter;
+    return matchesSearch && matchesFilter;
+  });
+  renderGlossary(filtered);
+}
+
+document.getElementById('search').addEventListener('input', filterAndSearch);
+
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', e => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    e.target.classList.add('active');
+    currentFilter = e.target.dataset.filter;
+    filterAndSearch();
+  });
+});
+
+document.getElementById('total').textContent = glossaryData.length;
+renderGlossary(glossaryData);
+</script>
+</body>
+</html>
